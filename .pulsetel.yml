@@ -1,14 +1,24 @@
 github:
-  repo: siongyuen/pulsetel
+  repo: siongyuen/pulsetel-test-project
 health:
-  allow_local: false
+  allow_local: true
   endpoints:
-    - name: Test Endpoint
-      url: https://httpbin.org/status/200
+    - name: Healthy Endpoint
+      url: http://localhost:8765/health
       timeout: 3000
+      baseline: 100
+    - name: Slow Endpoint
+      url: http://localhost:8765/slow
+      timeout: 3000
+      baseline: 500
     - name: Failing Endpoint
-      url: https://httpbin.org/status/500
+      url: http://localhost:8765/error
       timeout: 3000
+      baseline: 100
+    - name: Unavailable Endpoint
+      url: http://localhost:8765/unavailable
+      timeout: 3000
+      baseline: 100
 checks:
   ci: true
   deps: true
