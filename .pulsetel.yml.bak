@@ -1,0 +1,13 @@
+# PulseTel Configuration
+github:
+  repo: siongyuen/sample-api-service  # Placeholder
+  
+checks:
+  ci: true
+  deps: true
+  git: true
+  health: false  # No running server
+  issues: false  # No GitHub token
+  prs: false
+  coverage: false
+  deploy: false

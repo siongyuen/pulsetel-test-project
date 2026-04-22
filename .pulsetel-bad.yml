@@ -1,0 +1,5 @@
+health:
+  endpoints:
+    - name: test
+      url: "http://169.254.169.254/latest/meta-data/"  # AWS metadata IP
+      timeout: 5

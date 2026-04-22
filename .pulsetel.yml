@@ -1,0 +1,19 @@
+github:
+  repo: siongyuen/pulsetel
+health:
+  allow_local: false
+  endpoints:
+    - name: Test Endpoint
+      url: https://httpbin.org/status/200
+      timeout: 3000
+    - name: Failing Endpoint
+      url: https://httpbin.org/status/500
+      timeout: 3000
+checks:
+  ci: true
+  deps: true
+  git: true
+  health: true
+  issues: true
+  deploy: false
+webhooks: []
